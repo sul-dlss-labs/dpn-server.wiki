@@ -13,7 +13,7 @@ git remote -v
 ```
 
 - https://help.github.com/articles/syncing-a-fork/ 
-Routine sync operation:
+  - Routine sync operation:
 ```sh
 git fetch -p upstream
 git checkout master
