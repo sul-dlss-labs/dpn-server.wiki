@@ -15,11 +15,12 @@
 
 - https://help.github.com/articles/syncing-a-fork/ 
   - Routine sync operation:
-```sh
-git fetch -p upstream
-git checkout master
-git merge upstream/master
-git push
-```
+
+    ```sh
+    git fetch -p upstream
+    git checkout master
+    git merge upstream/master
+    git push
+    ```
 
 - TODO: identify release branch or tags to rebase our work
