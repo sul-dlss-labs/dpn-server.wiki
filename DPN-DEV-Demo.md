@@ -1,0 +1,23 @@
+# DPN-DEV Demo
+
+## Deployment
+
+    git clone git@github.com:sul-dlss/dpn-server.git
+    git checkout sul_summer_2016
+    bundle install
+    # Until we can fix the bundle-audit problem with the 'Gemfile.local' file, skip it.
+    # See https://github.com/sul-dlss/dlss-capistrano/issues/4
+    SKIP_BUNDLE_AUDIT=true bundle exec cap development deploy
+    # accept the 'sul_summer_2016' branch
+
+## Configuration
+
+    kinit # get Kerberos tickets
+    ssh dpn@dpn-dev # when Kerberos credentials allow it
+    cd dpn-server/current
+    bundle exec rake db:setup
+    bundle exec rake db:admin_user # reports credentials to console
+    # Run the test clusters
+    bundle exec ./script/setup_cluser.rb
+    bundle exec ./script/run_cluster.rb
+
