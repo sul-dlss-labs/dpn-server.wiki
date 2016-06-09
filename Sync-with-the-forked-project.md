@@ -1,5 +1,4 @@
 1. https://help.github.com/articles/configuring-a-remote-for-a-fork/ 
-
 Once-off operation for the local repository to add the remote parent of the fork:
 ```sh
 git remote -v
@@ -14,7 +13,6 @@ git remote -v
 ```
 
 2. https://help.github.com/articles/syncing-a-fork/ 
-
 Routine sync operation:
 ```sh
 git fetch -p upstream
