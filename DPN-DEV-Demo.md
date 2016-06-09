@@ -15,7 +15,7 @@
     kinit # get Kerberos tickets
     ssh dpn@dpn-dev # when Kerberos credentials allow it
     cd dpn-server/current
-    bundle exec rake db:setup
+    bundle exec rake db:setup # might require 'db:dump' first
     bundle exec rake db:admin_user # reports credentials to console
     # Run the test clusters
     bundle exec ./script/setup_cluser.rb
