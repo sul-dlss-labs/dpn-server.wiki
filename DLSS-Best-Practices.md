@@ -28,3 +28,8 @@ Notes on how this project meets recommended best-practices, documented at
     - only a few additions to the rails defaults, mainly for the production environment
   - [x] use rspec-rails
     - see https://github.com/dpn-admin/dpn-server/tree/master/spec
+
+## Documentation
+- https://github.com/sul-dlss/DeveloperPlaybook/tree/master/best-practices/documentation
+  - [ ] uses Yard
+    - the parent project does not use Yard documentation
