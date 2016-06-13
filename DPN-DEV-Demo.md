@@ -21,14 +21,32 @@
     bundle exec ./script/setup_cluser.rb
     bundle exec ./script/run_cluster.rb
 
+
 ## Node Configuration for Test DPN
 
-The DPN test nodes are described in a [google doc](https://docs.google.com/document/d/1klXDZkGLGrYfgfHPL3EqtVTgHtocjjSWIvKmR-uMw-A/edit#) (request access to read and update that document).  Using that information, open a rails console session and modify the node details to match.  The node information can also be modified using the [admin-GUI](https://dpn-dev.stanford.edu/admin/node)
+The DPN test nodes are described in a [google doc](https://docs.google.com/document/d/1klXDZkGLGrYfgfHPL3EqtVTgHtocjjSWIvKmR-uMw-A/edit#) (request access to read and update that document).  
 
+#### SSH/RSYNC keys
 The dev-ops team should coordinate management of rsync users and associated ssh keys, see:
   - https://github.com/dpn-admin/dpn-server#rsync
 
-## Check a basic API response
+#### API Tokens
+
+Using the google doc information, open a rails console session and modify the node details to match; the node information can also be modified using the [admin-GUI](https://dpn-dev.stanford.edu/admin/node).
+
+To create the API token for other nodes to access the local SDR node, use the `rails console` to mint new tokens using `SecureRandom.uuid`.  Copy and paste the new UUID tokens into the [google doc](https://docs.google.com/document/d/1klXDZkGLGrYfgfHPL3EqtVTgHtocjjSWIvKmR-uMw-A/edit#).  For example:
+
+```
+$ kinit
+$ ssh dpn@dpn-dev
+[dpn@dpn-dev ~]$ cd dpn-server/current/
+[dpn@dpn-dev current]$ bundle exec rails c
+Loading development environment (Rails 4.2.5.1)
+2.2.0 :001 > chron = Node.find_by_name('chron')
+2.2.0 :002 > chron.private_auth_token = SecureRandom.uuid
+```
+
+## Check an API Response
 
 To check a basic API response on dpn-dev:
 ```
