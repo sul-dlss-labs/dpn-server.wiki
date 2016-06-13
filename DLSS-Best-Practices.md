@@ -33,3 +33,9 @@ Notes on how this project meets recommended best-practices, documented at
 - https://github.com/sul-dlss/DeveloperPlaybook/tree/master/best-practices/documentation
   - [ ] uses Yard
     - the parent project does not use Yard documentation
+
+## README
+- https://github.com/sul-dlss/DeveloperPlaybook/blob/master/best-practices/howto_readme.md
+  - [x] provides README.md
+    - see https://github.com/dpn-admin/dpn-server/blob/master/README.md
+    - contains most of the recommended content
