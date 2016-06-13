@@ -10,51 +10,51 @@
     SKIP_BUNDLE_AUDIT=true bundle exec cap development deploy
     # accept the 'sul_summer_2016' branch
 
+## SSH for Admin Access
+
+    $ kinit # get Kerberos tickets
+    $ ssh dpn@dpn-dev # when Kerberos credentials allow it
+    [dpn@dpn-dev ~]$ cd dpn-server/current/
+
 ## Configuration
 
-    kinit # get Kerberos tickets
-    ssh dpn@dpn-dev # when Kerberos credentials allow it
-    cd dpn-server/current
-    bundle exec rake db:setup # might require 'db:dump' first
-    bundle exec rake db:admin_user # reports credentials to console
-    # Run the test clusters
-    bundle exec ./script/setup_cluser.rb
-    bundle exec ./script/run_cluster.rb
+    # after ssh for admin access
+    [dpn@dpn-dev current]$ bundle exec rake db:setup # might require 'db:dump' first
+    [dpn@dpn-dev current]$ bundle exec rake db:admin_user # reports credentials to console
+    # Run the test clusters, see https://github.com/dpn-admin/dpn-server/blob/master/Cluster.md
+    [dpn@dpn-dev current]$ bundle exec ./script/setup_cluser.rb
+    [dpn@dpn-dev current]$ bundle exec ./script/run_cluster.rb
 
 ## Node Configuration for DPN-DEV
 
-The DPN dev node details are described in a google doc (request access to read and edit that document from the DPN administrators).
+The dpn-dev nodes are described in a shared google-doc (request access to read and edit that document from the DPN project administrators).
 
 #### SSH/RSYNC keys
-The DLSS dev-ops team should coordinate management of rsync users and associated ssh keys, see:
-  - https://github.com/dpn-admin/dpn-server#rsync
+- https://github.com/dpn-admin/dpn-server#rsync
+  - the DLSS dev-ops team should coordinate management of rsync users and associated ssh keys
 
 #### API Tokens
+- https://github.com/dpn-admin/dpn-server#authentication
+  - Using the google-doc information, open a rails console session and modify the node details to match; the node information can also be modified using the [admin-GUI](https://dpn-dev.stanford.edu/admin/node).
+  - `private_auth_token`:  To create the API token for other nodes to access the SDR-DEV node, use the `rails console` to mint new tokens using `SecureRandom.uuid` and assign the value into `Node.private_auth_token`.  Then add the new UUID tokens into the google doc.  These tokens are the values we issue to the other nodes, so these values go into the table row for "SDR" as our "issuer" values.  For example:
 
-Using the google doc information, open a rails console session and modify the node details to match; the node information can also be modified using the [admin-GUI](https://dpn-dev.stanford.edu/admin/node).  See also https://github.com/dpn-admin/dpn-server#authentication
+      ```
+      # after ssh for admin access
+      [dpn@dpn-dev current]$ bundle exec rails c
+      Loading development environment (Rails 4.2.5.1)
+      2.2.0 :001 > chron = Node.find_by_name('chron')
+      2.2.0 :002 > chron.private_auth_token = SecureRandom.uuid
+      ```
 
-To create the API token for other nodes to access the SDR-DEV node, use the `rails console` to mint new tokens using `SecureRandom.uuid` and assign the value into `Node.private_auth_token`.  Then add the new UUID tokens into the google doc.  These tokens are the values we issue to the other nodes, so these values go into the table row for "SDR" as our "issuer" values.  For example:
+  - From the google doc, copy and paste the "recipient" values from the "SDR" column.  These tokens are what we need to access the other nodes.  TO BE CONFIRMED: these values go into the `Node.auth_credential` field, e.g.
 
-```
-$ kinit
-$ ssh dpn@dpn-dev
-[dpn@dpn-dev ~]$ cd dpn-server/current/
-[dpn@dpn-dev current]$ bundle exec rails c
-Loading development environment (Rails 4.2.5.1)
-2.2.0 :001 > chron = Node.find_by_name('chron')
-2.2.0 :002 > chron.private_auth_token = SecureRandom.uuid
-```
-
-From the google doc, copy and paste the "recipient" values from the "SDR" column.  These tokens are what we need to access the other nodes.  TO BE CONFIRMED: these values go into the `Node.auth_credential` field, e.g.
-```
-$ kinit
-$ ssh dpn@dpn-dev
-[dpn@dpn-dev ~]$ cd dpn-server/current/
-[dpn@dpn-dev current]$ bundle exec rails c
-Loading development environment (Rails 4.2.5.1)
-2.2.0 :001 > chron = Node.find_by_name('chron')
-2.2.0 :002 > chron.auth_credential = "paste_value_from_google_doc_here"
-```
+      ```
+      # after ssh for admin access
+      [dpn@dpn-dev current]$ bundle exec rails c
+      Loading development environment (Rails 4.2.5.1)
+      2.2.0 :001 > chron = Node.find_by_name('chron')
+      2.2.0 :002 > chron.auth_credential = "paste_value_from_google_doc_here"
+      ```
 
 ## Check an API Response
 
