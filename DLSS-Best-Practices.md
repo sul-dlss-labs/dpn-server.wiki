@@ -12,4 +12,8 @@ Notes on how this project meets recommended best-practices, documented at
     - [x] code coverage: https://codeclimate.com/github/dpn-admin/dpn-server
     - [ ] code style checking
       - [x] added rubocop to the DLSS fork
-    
+  - [x] default rails database
+    - project parent is at https://github.com/dpn-admin/dpn-server/blob/master/config/database.yml.example
+    - only a few additions to the rails defaults, mainly for the production environment
+  - [x] use rspec-rails
+    - see https://github.com/dpn-admin/dpn-server/tree/master/spec
