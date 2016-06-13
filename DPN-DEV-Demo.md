@@ -25,4 +25,5 @@
 
 The DPN test nodes are described in a [google doc](https://docs.google.com/document/d/1klXDZkGLGrYfgfHPL3EqtVTgHtocjjSWIvKmR-uMw-A/edit#) (request access to read and update that document).  Using that information, open a rails console session and modify the node details to match.  The node information can also be modified using the [admin-GUI](https://dpn-dev.stanford.edu/admin/node)
 
-The dev-ops team should coordinate management and dissemination of ssh keys.
+The dev-ops team should coordinate management of rsync users and associated ssh keys, see:
+  - https://github.com/dpn-admin/dpn-server#rsync
