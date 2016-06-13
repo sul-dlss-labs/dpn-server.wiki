@@ -7,6 +7,7 @@ Notes on how this project meets recommended best-practices, documented at
 - https://github.com/sul-dlss/DeveloperPlaybook/blob/master/best-practices/version_control.md
   - [x] git and github support
     - parent project is at https://github.com/dpn-admin/dpn-server
+    - see also https://github.com/dpn-admin/DPN-REST-Wiki/blob/master/Git-Workflow.md
 
 ### Licensing
 - https://github.com/sul-dlss/DeveloperPlaybook/blob/master/best-practices/licensing.md
