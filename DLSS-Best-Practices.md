@@ -3,9 +3,20 @@
 Notes on how this project meets recommended best-practices, documented at
   - https://github.com/sul-dlss/DeveloperPlaybook
 
+## Version control
+- https://github.com/sul-dlss/DeveloperPlaybook/blob/master/best-practices/version_control.md
+  - [x] git and github support
+    - parent project is at https://github.com/dpn-admin/dpn-server
+
+## Licensing
+- https://github.com/sul-dlss/DeveloperPlaybook/blob/master/best-practices/licensing.md
+  - [x] parent project is covered by an open source license
+    - see https://github.com/dpn-admin/dpn-server/blob/master/LICENSE.md
+    - "Copyright (c) 2015, The Regents of the University of Michigan. All rights reserved."
+
 ## Rails projects
 - https://github.com/sul-dlss/DeveloperPlaybook/blob/master/best-practices/setting_up_rails_projects.md
-  - [x] open source
+  - [x] open source (as noted above)
   - [ ] use the config gem for configuration management
   - [x] implemented continuous integration
     - [x] travis: https://travis-ci.org/dpn-admin/dpn-server
