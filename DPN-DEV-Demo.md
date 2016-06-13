@@ -27,3 +27,11 @@ The DPN test nodes are described in a [google doc](https://docs.google.com/docum
 
 The dev-ops team should coordinate management of rsync users and associated ssh keys, see:
   - https://github.com/dpn-admin/dpn-server#rsync
+
+## Check a basic API response
+
+To check a basic API response on dpn-dev:
+```
+$ curl -k -H "Authorization: Token token=sdr_token" -L https://dpn-dev.stanford.edu/api-v1/bag/
+{"count":0,"next":null,"previous":null,"results":[]}
+```
