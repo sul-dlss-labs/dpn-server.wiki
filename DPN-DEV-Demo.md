@@ -34,7 +34,7 @@ The dev-ops team should coordinate management of rsync users and associated ssh 
 
 Using the google doc information, open a rails console session and modify the node details to match; the node information can also be modified using the [admin-GUI](https://dpn-dev.stanford.edu/admin/node).
 
-To create the API token for other nodes to access the local SDR node, use the `rails console` to mint new tokens using `SecureRandom.uuid`.  Copy and paste the new UUID tokens into the [google doc](https://docs.google.com/document/d/1klXDZkGLGrYfgfHPL3EqtVTgHtocjjSWIvKmR-uMw-A/edit#).  For example:
+To create the API token for other nodes to access the local SDR node, use the `rails console` to mint new tokens using `SecureRandom.uuid`.  Copy and paste the new UUID tokens into the [google doc](https://docs.google.com/document/d/1klXDZkGLGrYfgfHPL3EqtVTgHtocjjSWIvKmR-uMw-A/edit#).  These tokens are the values we issue to the other nodes, so these values go into the table row for "sdr" as our "issuer" values.  For example:
 
 ```
 $ kinit
@@ -44,6 +44,17 @@ $ ssh dpn@dpn-dev
 Loading development environment (Rails 4.2.5.1)
 2.2.0 :001 > chron = Node.find_by_name('chron')
 2.2.0 :002 > chron.private_auth_token = SecureRandom.uuid
+```
+
+From the [google doc](https://docs.google.com/document/d/1klXDZkGLGrYfgfHPL3EqtVTgHtocjjSWIvKmR-uMw-A/edit#), copy and paste the "recipient" values from the "SDR" column.  These tokens are what we need to access the other nodes.  TO BE CONFIRMED:  these values go into the `chron.auth_credential` field, e.g.
+```
+$ kinit
+$ ssh dpn@dpn-dev
+[dpn@dpn-dev ~]$ cd dpn-server/current/
+[dpn@dpn-dev current]$ bundle exec rails c
+Loading development environment (Rails 4.2.5.1)
+2.2.0 :001 > chron = Node.find_by_name('chron')
+2.2.0 :002 > chron.auth_credential = "paste_value_from_google_doc_here"
 ```
 
 ## Check an API Response
