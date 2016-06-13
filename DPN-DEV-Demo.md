@@ -21,20 +21,19 @@
     bundle exec ./script/setup_cluser.rb
     bundle exec ./script/run_cluster.rb
 
+## Node Configuration for DPN-DEV
 
-## Node Configuration for Test DPN
-
-The DPN test nodes are described in a [google doc](https://docs.google.com/document/d/1klXDZkGLGrYfgfHPL3EqtVTgHtocjjSWIvKmR-uMw-A/edit#) (request access to read and update that document).  
+The DPN dev node details are described in a google doc (request access to read and edit that document from the DPN administrators).
 
 #### SSH/RSYNC keys
-The dev-ops team should coordinate management of rsync users and associated ssh keys, see:
+The DLSS dev-ops team should coordinate management of rsync users and associated ssh keys, see:
   - https://github.com/dpn-admin/dpn-server#rsync
 
 #### API Tokens
 
 Using the google doc information, open a rails console session and modify the node details to match; the node information can also be modified using the [admin-GUI](https://dpn-dev.stanford.edu/admin/node).
 
-To create the API token for other nodes to access the local SDR node, use the `rails console` to mint new tokens using `SecureRandom.uuid`.  Copy and paste the new UUID tokens into the [google doc](https://docs.google.com/document/d/1klXDZkGLGrYfgfHPL3EqtVTgHtocjjSWIvKmR-uMw-A/edit#).  These tokens are the values we issue to the other nodes, so these values go into the table row for "sdr" as our "issuer" values.  For example:
+To create the API token for other nodes to access the SDR-DEV node, use the `rails console` to mint new tokens using `SecureRandom.uuid` and assign the value into `Node.private_auth_token`.  Then add the new UUID tokens into the google doc.  These tokens are the values we issue to the other nodes, so these values go into the table row for "SDR" as our "issuer" values.  For example:
 
 ```
 $ kinit
@@ -46,7 +45,7 @@ Loading development environment (Rails 4.2.5.1)
 2.2.0 :002 > chron.private_auth_token = SecureRandom.uuid
 ```
 
-From the [google doc](https://docs.google.com/document/d/1klXDZkGLGrYfgfHPL3EqtVTgHtocjjSWIvKmR-uMw-A/edit#), copy and paste the "recipient" values from the "SDR" column.  These tokens are what we need to access the other nodes.  TO BE CONFIRMED:  these values go into the `chron.auth_credential` field, e.g.
+From the google doc, copy and paste the "recipient" values from the "SDR" column.  These tokens are what we need to access the other nodes.  TO BE CONFIRMED: these values go into the `Node.auth_credential` field, e.g.
 ```
 $ kinit
 $ ssh dpn@dpn-dev
