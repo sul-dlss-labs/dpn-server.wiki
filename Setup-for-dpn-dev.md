@@ -86,11 +86,12 @@ The dpn-dev nodes are described in a shared google-doc (request access to read a
 ## Replication
 
 Decide what you want to use for replication code.  Options:
-  a. Use the `delayed_job` jobs in `dpn-server`
-  b. Ask aptrust/chron/texas what they use, go from there.
-  c. Roll your own.
 
-Assuming (a): ensure that `delayed_job` is running.  Run  `bundle exec rake jobs:work` to start a job worker.  The system may require running a few workers simultaneously.
+1. Use the `delayed_job` jobs in `dpn-server`
+2. Ask aptrust/chron/texas what they use, go from there.
+3. Roll your own.
+
+Assuming (1): ensure that `delayed_job` is running.  Run  `bundle exec rake jobs:work` to start a job worker.  The system may require running a few workers simultaneously.
 
 ## Synchronization
 
