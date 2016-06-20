@@ -27,6 +27,11 @@ Notes on `bundle-audit`:
 
 ## Configuration
 
+Some shared configuration files are kept in our private repository at
+  - https://github.com/sul-dlss/shared_configs/tree/dpn-dev
+
+Run some rake tasks to populate some database records:
+
     # after ssh for admin access
     [dpn@dpn-dev current]$ bundle exec rake db:setup # might require 'db:dump' first
     [dpn@dpn-dev current]$ bundle exec rake db:admin_user # reports credentials to console
