@@ -1,14 +1,23 @@
-# DPN-DEV Demo
+# Deployment and Configuration for dpn-dev.stanford.edu
 
 ## Deployment
 
     git clone git@github.com:sul-dlss/dpn-server.git
     git checkout sul_summer_2016
     bundle install
-    # Until we can fix the bundle-audit problem with the 'Gemfile.local' file, skip it.
-    # See https://github.com/sul-dlss/dlss-capistrano/issues/4
     SKIP_BUNDLE_AUDIT=true bundle exec cap development deploy
     # accept the 'sul_summer_2016' branch
+
+Notes on `bundle-audit`:
+  - There is a problem running bundle-audit with a 'Gemfile.local' file, documented in:
+    - https://github.com/sul-dlss/dlss-capistrano/issues/4
+    - https://github.com/cbeer/capistrano-bundle_audit/pull/5
+  - Until it is fixed, run it locally:
+
+      ```sh
+      gem install bundler-audit
+      bundle-audit check --update
+      ```
 
 ## SSH for Admin Access
 
@@ -32,6 +41,8 @@ The dpn-dev nodes are described in a shared google-doc (request access to read a
 #### SSH/RSYNC keys
 - https://github.com/dpn-admin/dpn-server#rsync
   - the DLSS dev-ops team should coordinate management of rsync users and associated ssh keys
+  - the `dpn-dev` system will pull content from remote nodes over rsync using an ssh protocol
+  - the `dpn` user account should have an ssh private/public key-pair, with the public key published in the shared google-doc
 
 #### API Tokens
 - https://github.com/dpn-admin/dpn-server#authentication
