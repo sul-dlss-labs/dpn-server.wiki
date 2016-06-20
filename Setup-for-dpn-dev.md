@@ -27,8 +27,9 @@ Notes on `bundle-audit`:
 
 ## Configuration
 
-Some shared configuration files are kept in our private repository at
-  - https://github.com/sul-dlss/shared_configs/tree/dpn-dev
+Some shared configuration files are kept in our private repositories at
+  - [private] https://github.com/sul-dlss/shared_configs/tree/dpn-dev
+  - [private] https://github.com/sul-dlss/puppet/blob/production/hieradata/node/dpn-dev.stanford.edu.eyaml
 
 Run some rake tasks to populate some database records:
 
@@ -48,6 +49,9 @@ The dpn-dev nodes are described in a shared google-doc (request access to read a
   - the DLSS dev-ops team should coordinate management of rsync users and associated ssh keys
   - the `dpn-dev` system will pull content from remote nodes over rsync using an ssh protocol
   - the `dpn` user account should have an ssh private/public key-pair, with the public key published in the shared google-doc
+
+#### HTTPS firewall
+
 
 #### API Tokens
 - https://github.com/dpn-admin/dpn-server#authentication
