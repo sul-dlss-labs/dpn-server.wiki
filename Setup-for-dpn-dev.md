@@ -1,4 +1,4 @@
-# Deployment and Configuration for dpn-dev.stanford.edu
+# Setup for dpn-dev.stanford.edu
 
 ## Deployment
 
@@ -51,7 +51,7 @@ The dpn-dev nodes are described in a shared google-doc (request access to read a
   - the `dpn` user account should have an ssh private/public key-pair, with the public key published in the shared google-doc
 
 #### HTTPS firewall
-
+- Modify the firewall rules so that all the remote nodes in the google-doc are allowed to access HTTPS.
 
 #### API Tokens
 - https://github.com/dpn-admin/dpn-server#authentication
@@ -66,7 +66,7 @@ The dpn-dev nodes are described in a shared google-doc (request access to read a
       2.2.0 :002 > chron.private_auth_token = SecureRandom.uuid
       ```
 
-  - From the google doc, copy and paste the "recipient" values from the "SDR" column.  These tokens are what we need to access the other nodes.  TO BE CONFIRMED: these values go into the `Node.auth_credential` field, e.g.
+  - From the google doc, copy and paste the "recipient" values from the "SDR" column.  These tokens are what we need to access the other nodes.  These values go into the `Node.auth_credential` field, e.g.
 
       ```
       # after ssh for admin access
@@ -76,10 +76,9 @@ The dpn-dev nodes are described in a shared google-doc (request access to read a
       2.2.0 :002 > chron.auth_credential = "paste_value_from_google_doc_here"
       ```
 
-## Check an API Response
-
-To check a basic API response on dpn-dev:
-```
-$ curl -k -H "Authorization: Token token=sdr_token" -L https://dpn-dev.stanford.edu/api-v1/bag/
-{"count":0,"next":null,"previous":null,"results":[]}
-```
+- To check a basic API response on dpn-dev:
+    
+    ```
+    $ curl -k -H "Authorization: Token token=private_auth_token" -L https://dpn-dev.stanford.edu/api-v1/bag/
+    {"count":0,"next":null,"previous":null,"results":[]}
+    ```
