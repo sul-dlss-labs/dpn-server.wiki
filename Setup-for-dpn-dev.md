@@ -82,3 +82,21 @@ The dpn-dev nodes are described in a shared google-doc (request access to read a
     $ curl -k -H "Authorization: Token token=private_auth_token" -L https://dpn-dev.stanford.edu/api-v1/bag/
     {"count":0,"next":null,"previous":null,"results":[]}
     ```
+
+## Replication
+
+Decide what you want to use for replication code.  Options:
+  a. Use the `delayed_job` jobs in `dpn-server`
+  b. Ask aptrust/chron/texas what they use, go from there.
+  c. Roll your own.
+
+Assuming (a): ensure that `delayed_job` is running.  Run  `bundle exec rake jobs:work` to start a job worker.  The system may require running a few workers simultaneously.
+
+## Synchronization
+
+The `dpn-repl` project will synchronize registry records across the DPN nodes.
+- Deploy dpn-repl to any machine.
+- Use the same database as `dpn-server`.  This will allow `dpn-repl` to automatically pick up the node information from dpn-server.
+- List this machine's URL/IP address in the google doc.  Other nodes must grant this box HTTPS access.  
+- Configure `delayed_job` to run (as above).  These queues/workers are not shared, a single worker is sufficient.
+- Install a crontab to run `dpn-repl` jobs.  `bundle exec whenever` will display a usable crontab.  If you’re using capistrano, you’ll want to replace the datetime stanza with “current” so you never need to touch this again.
