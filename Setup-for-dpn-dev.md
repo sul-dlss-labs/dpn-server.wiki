@@ -12,7 +12,9 @@ Notes on `bundle-audit`:
   - There is a problem running bundle-audit with a 'Gemfile.local' file, documented in:
     - https://github.com/sul-dlss/dlss-capistrano/issues/4
     - https://github.com/cbeer/capistrano-bundle_audit/pull/5
-  - Until it is fixed, run it locally:
+  - A temporary fix is implemented in:
+    - https://github.com/sul-dlss/dpn-server/commit/81d809c0e090586d318ce4cd0e116758fd61b06c
+  - It can be run manually also:
 
       ```sh
       gem install bundler-audit
