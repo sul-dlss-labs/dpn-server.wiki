@@ -5,7 +5,7 @@
     git clone git@github.com:sul-dlss/dpn-server.git
     git checkout sdr
     bundle install
-    SKIP_BUNDLE_AUDIT=true bundle exec cap development deploy
+    bundle exec cap development deploy
     # accept the 'sdr' branch
 
 Notes on `bundle-audit`:
