@@ -3,10 +3,10 @@
 ## Deployment
 
     git clone git@github.com:sul-dlss/dpn-server.git
-    git checkout sul_summer_2016
+    git checkout sdr
     bundle install
     SKIP_BUNDLE_AUDIT=true bundle exec cap development deploy
-    # accept the 'sul_summer_2016' branch
+    # accept the 'sdr' branch
 
 Notes on `bundle-audit`:
   - There is a problem running bundle-audit with a 'Gemfile.local' file, documented in:
@@ -95,10 +95,5 @@ Assuming (1): ensure that `delayed_job` is running.  Run  `bundle exec rake jobs
 
 ## Synchronization
 
-The `dpn-repl` project will synchronize registry records across the DPN nodes.
-- Deploy and configure `dpn-repl` to any machine.
-  - For details, see https://github.com/sul-dlss/dpn-repl/wiki
-- Use the same database as `dpn-server`.  This will allow `dpn-repl` to automatically pick up the node information from `dpn-server`.
-- List this machine's URL/IP address in the google doc.  Other nodes must grant this box HTTPS access.  
-- Configure `delayed_job` to run (as above).  These queues/workers are not shared, a single worker is sufficient.
-- Install a `crontab` to run `dpn-repl` jobs.  `bundle exec whenever` will display a usable `crontab`.  If you’re using Capistrano, you’ll want to replace the 'datetime' stanza with 'current'.
+The `dpn-repl` project will synchronize registry records across the DPN nodes.  For details, see
+- https://github.com/sul-dlss/dpn-repl/wiki
