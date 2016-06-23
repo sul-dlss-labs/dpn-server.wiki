@@ -9,17 +9,19 @@
     # accept the 'sdr' branch
 
 Notes on `bundle-audit`:
-  - There is a problem running bundle-audit with a 'Gemfile.local' file, documented in:
-    - https://github.com/sul-dlss/dlss-capistrano/issues/4
-    - https://github.com/cbeer/capistrano-bundle_audit/pull/5
-  - A temporary fix is implemented in:
-    - https://github.com/sul-dlss/dpn-server/commit/81d809c0e090586d318ce4cd0e116758fd61b06c
-  - It can be run manually also:
+  - If a deployment fails, it can be run manually to check and resolve the problem:
 
       ```sh
       gem install bundler-audit
       bundle-audit check --update
       ```
+      - use `bundle update {gem}` to resolve vulnerabilities
+      - re-run bundle-audit and commit/push the gem updates
+      - redeploy the app
+      - create a PR on the upstream project to fix these vulnerabilities
+        - create a new branch and cherry-pick the commit with the gem updates
+        - push the branch up and use github to create a PR on the upstream project
+        - when the PR is merged, sync it and rebase in this fork of the project
 
 ## SSH for Admin Access
 
