@@ -32,7 +32,7 @@ Notes on `bundle-audit`:
 
 ## Configuration
 
-The `dpn-dev` system is deployed using the rails `development` environment.  The configuration is in
+The `dpn-dev` system is deployed using the rails `development` environment, see
 - https://github.com/sul-dlss/dpn-server/blob/sdr/config/environments/development.rb
 
 Some shared configuration files are kept in our private repositories at
