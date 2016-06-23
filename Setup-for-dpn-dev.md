@@ -69,7 +69,23 @@ The dpn-dev nodes are described in a shared google-doc (request access to read a
 - https://github.com/dpn-admin/dpn-server#rsync
   - the DLSS dev-ops team should coordinate management of rsync users and associated ssh keys
   - the `dpn-dev` system will pull content from remote nodes over rsync using an ssh protocol
-  - the `dpn` user account should have an ssh private/public key-pair, with the public key published in the shared google-doc
+  - the `sdr` user account should have an ssh private/public key-pair, with the public key published in the shared google-doc
+
+The DPN user accounts and data directories are:
+```sh
+[root@dpn-dev dpn]# find /dpn_data/ -type d
+/dpn_data/
+/dpn_data/staging
+/dpn_data/repository
+/dpn_data/sdr
+/dpn_data/sdr/.ssh
+/dpn_data/{remote_node_user}
+/dpn_data/{remote_node_user}/.ssh
+/dpn_data/{remote_node_user}/staging
+```
+
+The `{remote_node_user}` will provide a public ssh key in the google doc and it is added to `/dpn_data/{remote_node_user}/.ssh/authorized_keys`.
+
 
 #### HTTPS firewall
 - Modify the firewall rules so that all the remote nodes in the google-doc are allowed to access HTTPS.
