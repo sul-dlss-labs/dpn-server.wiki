@@ -86,6 +86,19 @@ The DPN user accounts and data directories are:
 
 The `{remote_node_user}` will provide a public ssh key in the google doc and it is added to `/dpn_data/{remote_node_user}/.ssh/authorized_keys`.
 
+Adding a very basic test file:
+```sh
+cd /dpn_data/staging
+cat > test.txt
+# paste in some "Lorem ipsum" and Cnt-D
+tar cvf test.tar test.txt 
+rm test.txt
+# then "ksu" as each remote node and
+cd
+cp /dpn_data/staging/test.tar ./staging/
+ln -s /dpn_data/staging/test.tar ./staging/test_linked.tar
+```
+
 Testing an rsync file transfer from a remote node:
 ```sh
 # ssh sdr@dpn-dev.stanford.edu
