@@ -86,6 +86,11 @@ The DPN user accounts and data directories are:
 
 The `{remote_node_user}` will provide a public ssh key in the google doc and it is added to `/dpn_data/{remote_node_user}/.ssh/authorized_keys`.
 
+Testing an rsync file transfer:
+```sh
+# ssh sdr@dpn-dev.stanford.edu
+rsync -av --partial -q -k --copy-unsafe-links -e 'ssh -v -i /dpn_data/sdr/.ssh/id_rsa' sdr@rest-dev.lib.utexas.edu:/home/sdr/staging/test.tar ./
+```
 
 #### HTTPS firewall
 - Modify the firewall rules so that all the remote nodes in the google-doc are allowed to access HTTPS.
