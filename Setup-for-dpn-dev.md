@@ -32,17 +32,30 @@ Notes on `bundle-audit`:
 ## Configuration
 
 Some shared configuration files are kept in our private repositories at
-  - [private] https://github.com/sul-dlss/shared_configs/tree/dpn-dev
+  - [private] https://github.com/sul-dlss/shared_configs/tree/dpn-dev-server
   - [private] https://github.com/sul-dlss/puppet/blob/production/hieradata/node/dpn-dev.stanford.edu.eyaml
 
-Run some rake tasks to populate some database records:
+Initial setup:
+```sh
+# after ssh for admin access
+cd ~/dpn-server/current/
+bundle exec rake db:setup # might require 'db:dump' first
+bundle exec rake db:admin_user # reports credentials to console
+# Run the test clusters, see https://github.com/dpn-admin/dpn-server/blob/master/Cluster.md
+bundle exec ./script/setup_cluser.rb
+bundle exec ./script/run_cluster.rb
+```
 
-    # after ssh for admin access
-    [dpn@dpn-dev current]$ bundle exec rake db:setup # might require 'db:dump' first
-    [dpn@dpn-dev current]$ bundle exec rake db:admin_user # reports credentials to console
-    # Run the test clusters, see https://github.com/dpn-admin/dpn-server/blob/master/Cluster.md
-    [dpn@dpn-dev current]$ bundle exec ./script/setup_cluser.rb
-    [dpn@dpn-dev current]$ bundle exec ./script/run_cluster.rb
+Configuration updates:
+```sh
+# 1. modify, commit and push changes to
+#    https://github.com/sul-dlss/shared_configs/tree/dpn-dev-server
+# 2. ssh onto the server as the application user
+cd ~/dpn-server/shared/repo_configs
+git fetch --all
+git reset --hard origin/dpn-dev-server
+cp -rlf * ../
+```
 
 ## Node Configuration for DPN-DEV
 
