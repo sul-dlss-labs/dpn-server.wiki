@@ -1,12 +1,13 @@
 # Setup for dpn-dev.stanford.edu
 
 ## Deployment
-
-    git clone git@github.com:sul-dlss/dpn-server.git
-    git checkout sdr
-    bundle install
-    bundle exec cap development deploy
-    # accept the 'sdr' branch
+```sh
+git clone git@github.com:sul-dlss/dpn-server.git
+git checkout sdr
+bundle install
+bundle exec cap development deploy
+# accept the 'sdr' branch
+```
 
 Notes on `bundle-audit`:
   - If a deployment fails, it can be run manually to check and resolve the problem:
@@ -17,7 +18,7 @@ Notes on `bundle-audit`:
       ```
       - use `bundle update {gem}` to resolve vulnerabilities
       - re-run bundle-audit and commit/push the gem updates
-      - redeploy the app
+      - redeploy the application
       - create a PR on the upstream project to fix these vulnerabilities
         - create a new branch and cherry-pick the commit with the gem updates
         - push the branch up and use github to create a PR on the upstream project
@@ -31,9 +32,12 @@ Notes on `bundle-audit`:
 
 ## Configuration
 
+The `dpn-dev` system is deployed using the rails `development` environment.  The configuration is in
+- https://github.com/sul-dlss/dpn-server/blob/sdr/config/environments/development.rb
+
 Some shared configuration files are kept in our private repositories at
-  - [private] https://github.com/sul-dlss/shared_configs/tree/dpn-dev-server
-  - [private] https://github.com/sul-dlss/puppet/blob/production/hieradata/node/dpn-dev.stanford.edu.eyaml
+- [private] https://github.com/sul-dlss/shared_configs/tree/dpn-dev-server
+- [private] https://github.com/sul-dlss/puppet/blob/production/hieradata/node/dpn-dev.stanford.edu.eyaml
 
 Initial setup:
 ```sh
