@@ -128,6 +128,17 @@ rsync -avL tdr@dpn-dev.stanford.edu:/dpn_data/tdr/staging/test_linked.tar ./
       2.2.0 :002 > chron.private_auth_token = SecureRandom.uuid
       ```
 
+  - Another way to mint an API token, using `ActiveSupport::MessageEncryptor`
+
+      ```ruby
+      timestamp = Time.now.to_i.to_s # seconds since epoch
+      salt  = SecureRandom.base64(64)
+      key   = ActiveSupport::KeyGenerator.new(timestamp).generate_key(salt)
+      crypt = ActiveSupport::MessageEncryptor.new(key)
+      chron = Node.find_by_name('chron')
+      chron.private_auth_token = crypt.encrypt_and_sign(chron.to_json)
+      ```
+
   - From the google doc, copy and paste the "recipient" values from the "SDR" column.  These tokens are what we need to access the other nodes.  These values go into the `Node.auth_credential` field, e.g.
 
       ```
