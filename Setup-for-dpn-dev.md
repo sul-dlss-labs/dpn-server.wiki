@@ -122,10 +122,10 @@ rsync -avL tdr@dpn-dev.stanford.edu:/dpn_data/tdr/staging/test_linked.tar ./
 
       ```ruby
       # after ssh for admin access
-      # run `bundle exec rails c`
-      # Loading development environment (Rails 4.2.5.1)
-      chron = Node.find_by_name('chron')
-      chron.private_auth_token = SecureRandom.uuid
+      # run `bundle exec rails c` (dpn-dev runs in 'development' env, the default)
+      node_name = 'chron'
+      node = Node.find_by_name(node_name)
+      node.private_auth_token = SecureRandom.uuid
       ```
 
   - Another way to mint an API token, using `ActiveSupport::MessageEncryptor`
@@ -135,18 +135,19 @@ rsync -avL tdr@dpn-dev.stanford.edu:/dpn_data/tdr/staging/test_linked.tar ./
       salt  = SecureRandom.base64(64)
       key   = ActiveSupport::KeyGenerator.new(timestamp).generate_key(salt)
       crypt = ActiveSupport::MessageEncryptor.new(key)
-      chron = Node.find_by_name('chron')
-      chron.private_auth_token = crypt.encrypt_and_sign(chron.to_json)
+      node_name = 'chron'
+      node = Node.find_by_name(node_name)
+      node.private_auth_token = crypt.encrypt_and_sign(node.to_json)
       ```
 
   - From the google doc, copy and paste the "recipient" values from the "SDR" column.  These tokens are what we need to access the other nodes.  These values go into the `Node.auth_credential` field, e.g.
 
-      ```
+      ```ruby
       # after ssh for admin access
-      [dpn@dpn-dev current]$ bundle exec rails c
-      Loading development environment (Rails 4.2.5.1)
-      2.2.0 :001 > chron = Node.find_by_name('chron')
-      2.2.0 :002 > chron.auth_credential = "paste_value_from_google_doc_here"
+      # run `bundle exec rails c` (dpn-dev runs in 'development' env, the default)
+      node_name = 'chron'
+      node = Node.find_by_name(node_name)
+      node..auth_credential = "paste_value_from_google_doc_here"
       ```
 
 - To check a basic API response on dpn-dev:
