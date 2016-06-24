@@ -120,12 +120,12 @@ rsync -avL tdr@dpn-dev.stanford.edu:/dpn_data/tdr/staging/test_linked.tar ./
   - Using the google-doc information, open a rails console session and modify the node details to match; the node information can also be modified using the [admin-GUI](https://dpn-dev.stanford.edu/admin/node).
   - `private_auth_token`:  To create the API token for other nodes to access the SDR-DEV node, use the `rails console` to mint new tokens using `SecureRandom.uuid` and assign the value into `Node.private_auth_token`.  Then add the new UUID tokens into the google doc.  These tokens are the values we issue to the other nodes, so these values go into the table row for "SDR" as our "issuer" values.  For example:
 
-      ```
+      ```ruby
       # after ssh for admin access
-      [dpn@dpn-dev current]$ bundle exec rails c
-      Loading development environment (Rails 4.2.5.1)
-      2.2.0 :001 > chron = Node.find_by_name('chron')
-      2.2.0 :002 > chron.private_auth_token = SecureRandom.uuid
+      # run `bundle exec rails c`
+      # Loading development environment (Rails 4.2.5.1)
+      chron = Node.find_by_name('chron')
+      chron.private_auth_token = SecureRandom.uuid
       ```
 
   - Another way to mint an API token, using `ActiveSupport::MessageEncryptor`
