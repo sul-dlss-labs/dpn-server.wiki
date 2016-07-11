@@ -46,8 +46,8 @@ cd ~/dpn-server/current/
 bundle exec rake db:setup # might require 'db:dump' first
 bundle exec rake db:admin_user # reports credentials to console
 # Run the test clusters, see https://github.com/dpn-admin/dpn-server/blob/master/Cluster.md
-bundle exec ./script/setup_cluser.rb
-bundle exec ./script/run_cluster.rb
+./script/setup_cluser.rb
+./script/run_cluster.rb
 ```
 
 Configuration updates:
