@@ -51,10 +51,10 @@ bundle exec rake db:admin_user # reports credentials to console
 ./script/run_cluster.rb
 ```
 
-- To check a basic API response on dpn-dev:
+- After this setup, check a basic API response on dpn-dev:
     
     ```
-    $ curl -k -H "Authorization: Token token=<private_auth_token>" -L https://dpn-dev.stanford.edu/api-v1/bag/
+    $ curl -k -H "Authorization: Token token=sdr_token" -L https://dpn-dev.stanford.edu/api-v1/bag/
     {"count":0,"next":null,"previous":null,"results":[]}
     ```
 
