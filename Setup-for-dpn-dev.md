@@ -53,18 +53,18 @@ bundle exec rake db:admin_user # reports credentials to console
 
 - After this setup, check a basic API response on dpn-dev:
     
-    ```
+    ```sh
     $ curl -k -H "Authorization: Token token=sdr_token" -L https://dpn-dev.stanford.edu/api-v1/bag/
     {"count":0,"next":null,"previous":null,"results":[]}
     ```
 
 - Note: if the `dpn-repl` project is also installed and has been setup and run before, then it may be necessary to first remove all the database modifications that it introduced.  This should be done first and then follow the setup above.  The way to remove `dpn-repl` database modifications:
 
-```sh
-# after ssh for admin access
-cd ~/dpn-repl/current/
-bundle exec rake db:drop
-```
+    ```sh
+    # after ssh for admin access
+    cd ~/dpn-repl/current/
+    bundle exec rake db:drop
+    ```
 
 - Configuration updates:
 
