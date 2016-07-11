@@ -181,3 +181,6 @@ Assuming (1): ensure that `delayed_job` is running.  Run  `bundle exec rake jobs
 
 The `dpn-repl` project will synchronize registry records across the DPN nodes.  For details, see
 - https://github.com/sul-dlss/dpn-repl/wiki
+
+However, we found database conflicts that crashed `dpn-server` when setting up `dpn-repl` on `dpn-dev`.  To extract the synchronization code and to adopt the Sidekiq jobs framework, we created the `dpn-sync` project, see
+- https://github.com/sul-dlss/dpn-sync
