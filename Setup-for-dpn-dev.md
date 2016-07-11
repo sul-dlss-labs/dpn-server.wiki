@@ -73,7 +73,7 @@ cp -rlf * ../
 
 ## Node Configuration for DPN-DEV
 
-The dpn-dev nodes are described in a shared google-doc (request access to read and edit that document from the DPN project administrators).
+The dpn-dev nodes are described in a shared google-doc (request access to read and edit that document from the DPN project administrators).  Using the google-doc information, open a rails console session and modify the `Node` models to match; the node information can also be modified using the [admin-GUI](https://dpn-dev.stanford.edu/admin/node).
 
 #### SSH/RSYNC keys
 - https://github.com/dpn-admin/dpn-server#rsync
