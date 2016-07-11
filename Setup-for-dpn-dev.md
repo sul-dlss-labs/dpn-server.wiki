@@ -39,7 +39,8 @@ Some shared configuration files are kept in our private repositories at
 - [private] https://github.com/sul-dlss/shared_configs/tree/dpn-dev-server
 - [private] https://github.com/sul-dlss/puppet/blob/production/hieradata/node/dpn-dev.stanford.edu.eyaml
 
-Initial setup:
+#### Initial Setup
+
 ```sh
 # after ssh for admin access
 cd ~/dpn-server/current/
@@ -66,7 +67,7 @@ bundle exec rake db:admin_user # reports credentials to console
     bundle exec rake db:drop
     ```
 
-- Configuration updates:
+#### Configuration Updates
 
 ```sh
 # 1. modify, commit and push changes to
