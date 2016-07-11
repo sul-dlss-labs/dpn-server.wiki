@@ -51,7 +51,14 @@ bundle exec rake db:admin_user # reports credentials to console
 ./script/run_cluster.rb
 ```
 
-Note, if the `dpn-repl` project is also installed and has been setup and run before, then it may be necessary to first remove all the database modifications that it introduced.  This should be done first and then follow the setup above.  The way to remove `dpn-repl` database modifications:
+- To check a basic API response on dpn-dev:
+    
+    ```
+    $ curl -k -H "Authorization: Token token=<private_auth_token>" -L https://dpn-dev.stanford.edu/api-v1/bag/
+    {"count":0,"next":null,"previous":null,"results":[]}
+    ```
+
+- Note: if the `dpn-repl` project is also installed and has been setup and run before, then it may be necessary to first remove all the database modifications that it introduced.  This should be done first and then follow the setup above.  The way to remove `dpn-repl` database modifications:
 
 ```sh
 # after ssh for admin access
@@ -59,8 +66,8 @@ cd ~/dpn-repl/current/
 bundle exec rake db:drop
 ```
 
+- Configuration updates:
 
-Configuration updates:
 ```sh
 # 1. modify, commit and push changes to
 #    https://github.com/sul-dlss/shared_configs/tree/dpn-dev-server
@@ -74,6 +81,41 @@ cp -rlf * ../
 ## Node Configuration for DPN-DEV
 
 The dpn-dev nodes are described in a shared google-doc (request access to read and edit that document from the DPN project administrators).  Using the google-doc information, open a rails console session and modify the `Node` models to match; the node information can also be modified using the [admin-GUI](https://dpn-dev.stanford.edu/admin/node).
+
+#### API Tokens
+- https://github.com/dpn-admin/dpn-server#authentication
+  - Using the google-doc information, open a rails console session and modify the node details to match; the node information can also be modified using the [admin-GUI](https://dpn-dev.stanford.edu/admin/node).
+  - `private_auth_token`:  To create the API token for other nodes to access the SDR-DEV node, use the `rails console` to mint new tokens using `SecureRandom.uuid` and assign the value into `Node.private_auth_token`.  Then add the new UUID tokens into the google doc.  These tokens are the values we issue to the other nodes, so these values go into the table row for "SDR" as our "issuer" values.  For example:
+
+      ```ruby
+      # after ssh for admin access
+      # run `bundle exec rails c` (dpn-dev runs in 'development' env, the default)
+      node_name = 'chron'
+      node = Node.find_by_name(node_name)
+      node.private_auth_token = SecureRandom.uuid
+      ```
+
+  - Another way to mint an API token, using `ActiveSupport::MessageEncryptor`
+
+      ```ruby
+      timestamp = Time.now.to_i.to_s # seconds since epoch
+      salt  = SecureRandom.base64(64)
+      key   = ActiveSupport::KeyGenerator.new(timestamp).generate_key(salt)
+      crypt = ActiveSupport::MessageEncryptor.new(key)
+      node_name = 'chron'
+      node = Node.find_by_name(node_name)
+      node.private_auth_token = crypt.encrypt_and_sign(node.to_json)
+      ```
+
+  - From the google doc, copy and paste the "recipient" values from the "SDR" column.  These tokens are what we need to access the other nodes.  These values go into the `Node.auth_credential` field, e.g.
+
+      ```ruby
+      # after ssh for admin access
+      # run `bundle exec rails c` (dpn-dev runs in 'development' env, the default)
+      node_name = 'chron'
+      node = Node.find_by_name(node_name)
+      node.auth_credential = "paste_value_from_google_doc_here"
+      ```
 
 #### SSH/RSYNC keys
 - https://github.com/dpn-admin/dpn-server#rsync
@@ -125,47 +167,6 @@ rsync -avL tdr@dpn-dev.stanford.edu:/dpn_data/tdr/staging/test_linked.tar ./
 #### HTTPS firewall
 - Modify the firewall rules so that all the remote nodes in the google-doc are allowed to access HTTPS.
 
-#### API Tokens
-- https://github.com/dpn-admin/dpn-server#authentication
-  - Using the google-doc information, open a rails console session and modify the node details to match; the node information can also be modified using the [admin-GUI](https://dpn-dev.stanford.edu/admin/node).
-  - `private_auth_token`:  To create the API token for other nodes to access the SDR-DEV node, use the `rails console` to mint new tokens using `SecureRandom.uuid` and assign the value into `Node.private_auth_token`.  Then add the new UUID tokens into the google doc.  These tokens are the values we issue to the other nodes, so these values go into the table row for "SDR" as our "issuer" values.  For example:
-
-      ```ruby
-      # after ssh for admin access
-      # run `bundle exec rails c` (dpn-dev runs in 'development' env, the default)
-      node_name = 'chron'
-      node = Node.find_by_name(node_name)
-      node.private_auth_token = SecureRandom.uuid
-      ```
-
-  - Another way to mint an API token, using `ActiveSupport::MessageEncryptor`
-
-      ```ruby
-      timestamp = Time.now.to_i.to_s # seconds since epoch
-      salt  = SecureRandom.base64(64)
-      key   = ActiveSupport::KeyGenerator.new(timestamp).generate_key(salt)
-      crypt = ActiveSupport::MessageEncryptor.new(key)
-      node_name = 'chron'
-      node = Node.find_by_name(node_name)
-      node.private_auth_token = crypt.encrypt_and_sign(node.to_json)
-      ```
-
-  - From the google doc, copy and paste the "recipient" values from the "SDR" column.  These tokens are what we need to access the other nodes.  These values go into the `Node.auth_credential` field, e.g.
-
-      ```ruby
-      # after ssh for admin access
-      # run `bundle exec rails c` (dpn-dev runs in 'development' env, the default)
-      node_name = 'chron'
-      node = Node.find_by_name(node_name)
-      node.auth_credential = "paste_value_from_google_doc_here"
-      ```
-
-- To check a basic API response on dpn-dev:
-    
-    ```
-    $ curl -k -H "Authorization: Token token=private_auth_token" -L https://dpn-dev.stanford.edu/api-v1/bag/
-    {"count":0,"next":null,"previous":null,"results":[]}
-    ```
 
 ## Replication
 
