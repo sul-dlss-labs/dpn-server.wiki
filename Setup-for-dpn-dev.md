@@ -43,12 +43,22 @@ Initial setup:
 ```sh
 # after ssh for admin access
 cd ~/dpn-server/current/
-bundle exec rake db:setup # might require 'db:dump' first
+bundle exec rake db:drop
+bundle exec rake db:setup
 bundle exec rake db:admin_user # reports credentials to console
 # Run the test clusters, see https://github.com/dpn-admin/dpn-server/blob/master/Cluster.md
 ./script/setup_cluser.rb
 ./script/run_cluster.rb
 ```
+
+Note, if the `dpn-repl` project is also installed and has been setup and run before, then it may be necessary to first remove all the database modifications that it introduced.  This should be done first and then follow the setup above.  The way to remove `dpn-repl` database modifications:
+
+```sh
+# after ssh for admin access
+cd ~/dpn-repl/current/
+bundle exec rake db:drop
+```
+
 
 Configuration updates:
 ```sh
