@@ -3,6 +3,9 @@
 Notes on how this project meets recommended best-practices, documented at
   - https://github.com/sul-dlss/DeveloperPlaybook
 
+See also dev-ops requirements at
+  - https://github.com/sul-dlss/DevOpsDocs/blob/master/projects/dpn/checklist.md
+
 ### Version control
 - https://github.com/sul-dlss/DeveloperPlaybook/blob/master/best-practices/version_control.md
   - [x] git and github support
