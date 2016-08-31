@@ -23,4 +23,8 @@
     git push
     ```
 
-- TODO: identify release branch or tags to rebase our work
+- There are API version branches and release tags to rebase our deployment code
+  - API version branches are listed at https://github.com/dpn-admin/dpn-server/branches, e.g.
+    - `api-v1` > `sdr-api-v1`
+    - `api-v2` > `sdr-api-v2`
+  - Release tags are at https://github.com/dpn-admin/dpn-server/releases
