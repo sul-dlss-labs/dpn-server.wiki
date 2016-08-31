@@ -45,5 +45,3 @@ Notes on how this project meets recommended best-practices, documented at
 - https://github.com/sul-dlss/DeveloperPlaybook/blob/master/best-practices/deployment.md
   - [x] uses capistrano
     - our `Gemfile.local` includes DLSS deployment gems
-    - there is an outstanding problem using bundle-audit with `Gemfile.local`
-      - see https://github.com/sul-dlss/dlss-capistrano/issues/4
