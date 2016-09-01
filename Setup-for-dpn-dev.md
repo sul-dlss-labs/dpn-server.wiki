@@ -5,7 +5,7 @@
 git clone git@github.com:sul-dlss/dpn-server.git
 git checkout sdr
 bundle install
-bundle exec cap development deploy
+bundle exec cap dev deploy
 # accept the 'sdr' branch
 ```
 
@@ -32,8 +32,8 @@ Notes on `bundle-audit`:
 
 ## Configuration
 
-The `dpn-dev` system is deployed using the rails `development` environment, see
-- https://github.com/sul-dlss/dpn-server/blob/sdr/config/environments/development.rb
+The `dpn-dev` system is deployed using the rails `production` environment, see
+- https://github.com/sul-dlss/dpn-server/blob/sdr/config/environments/production.rb
 
 Some shared configuration files are kept in our private repositories at
 - [private] https://github.com/sul-dlss/shared_configs/tree/dpn-dev-server
@@ -45,26 +45,15 @@ Some shared configuration files are kept in our private repositories at
 # after ssh for admin access
 cd ~/dpn-server/current/
 bundle exec rake db:drop
-bundle exec rake db:setup
+bundle exec rake db:create
 bundle exec rake db:admin_user # reports credentials to console
-# Run the test clusters, see https://github.com/dpn-admin/dpn-server/blob/master/Cluster.md
-./script/setup_cluser.rb
-./script/run_cluster.rb
 ```
 
 - After this setup, check a basic API response on dpn-dev:
     
     ```sh
-    $ curl -k -H "Authorization: Token token=sdr_token" -L https://dpn-dev.stanford.edu/api-v1/bag/
+    $ curl -k -H "Authorization: Token token=sdr_token" -L https://dpn-dev.stanford.edu/api-v2/bag/
     {"count":0,"next":null,"previous":null,"results":[]}
-    ```
-
-- Note: if the `dpn-repl` project is also installed and has been setup and run before, then it may be necessary to first remove all the database modifications that it introduced.  This should be done first and then follow the setup above.  The way to remove `dpn-repl` database modifications:
-
-    ```sh
-    # after ssh for admin access
-    cd ~/dpn-repl/current/
-    bundle exec rake db:drop
     ```
 
 #### Configuration Updates
@@ -129,7 +118,7 @@ The DPN user accounts and data directories are:
 [root@dpn-dev dpn]# find /dpn_data/ -type d
 /dpn_data/
 /dpn_data/staging
-/dpn_data/repository
+/dpn_data/storage
 /dpn_data/sdr
 /dpn_data/sdr/.ssh
 /dpn_data/{remote_node_user}
@@ -171,16 +160,4 @@ rsync -avL tdr@dpn-dev.stanford.edu:/dpn_data/tdr/staging/test_linked.tar ./
 
 ## Replication
 
-Decide what you want to use for replication code.  Options:
-
-1. Use the `delayed_job` jobs in `dpn-server`
-2. Ask aptrust/chron/texas what they use, go from there.
-3. Roll your own.
-
-Assuming (1): ensure that `delayed_job` is running.  Run  `bundle exec rake jobs:work` to start a job worker.  The system may require running a few workers simultaneously.
-
-## Synchronization
-
-The [`dpn-sync`](https://github.com/sul-dlss/dpn-sync) project will synchronize registry records across the DPN nodes.  For details, see https://github.com/sul-dlss/dpn-sync
-
-- the `dpn-sync` project was derived from the workers in the [`dpn-repl`](https://github.com/sul-dlss/dpn-repl/wiki) project.  We found database conflicts that crashed `dpn-server` when setting up `dpn-repl` on `dpn-dev`.  To extract the synchronization code and to adopt the Sidekiq jobs framework, we created `dpn-sync`.
+We use the [dpn-sync](https://github.com/dpn-admin/dpn-sync) project.  This project will synchronize registry records and transfer bags across the DPN nodes.
