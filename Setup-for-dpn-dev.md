@@ -81,7 +81,7 @@ The dpn-dev nodes are described in a shared google-doc (request access to read a
       # after ssh for admin access
       # run `bundle exec rails c` (dpn-dev runs in 'development' env, the default)
       node_name = 'chron'
-      node = Node.find_by_name(node_name)
+      node = Node.find_by_namespace(node_name)
       node.private_auth_token = SecureRandom.uuid
       ```
 
@@ -93,7 +93,7 @@ The dpn-dev nodes are described in a shared google-doc (request access to read a
       key   = ActiveSupport::KeyGenerator.new(timestamp).generate_key(salt)
       crypt = ActiveSupport::MessageEncryptor.new(key)
       node_name = 'chron'
-      node = Node.find_by_name(node_name)
+      node = Node.find_by_namespace(node_name)
       node.private_auth_token = crypt.encrypt_and_sign(node.to_json)
       ```
 
@@ -103,7 +103,7 @@ The dpn-dev nodes are described in a shared google-doc (request access to read a
       # after ssh for admin access
       # run `bundle exec rails c` (dpn-dev runs in 'development' env, the default)
       node_name = 'chron'
-      node = Node.find_by_name(node_name)
+      node = Node.find_by_namespace(node_name)
       node.auth_credential = "paste_value_from_google_doc_here"
       ```
 
